@@ -260,12 +260,14 @@ class StudentReportController extends Controller
             public_path('css/admin/report/report_pdf.css')
         );
 
+        $fontPath = resource_path('fonts/ipag.ttf');
+
         $css .= "
         @font-face {
             font-family: 'ipag';
             font-style: normal;
             font-weight: normal;
-            src: url('file://" . storage_path('fonts/ipag.ttf') . "');
+            src: url('file://{$fontPath}') format('truetype');
         }
 
         body {
