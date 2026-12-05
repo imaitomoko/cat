@@ -19,7 +19,36 @@ class AuthController extends Controller
 
         $user = Auth::user();
 
-        return view('index', compact('news', 'user'));
+        $targetClasses = [
+            'Fish',
+            'Panda',
+            'Dolphin',
+            'G1',
+            'G2',
+            'G3',
+            'G4',
+            'G5',
+            'G6',
+            'L1',
+            'L2',
+            'L3',
+            'L4',
+            'L5',
+            'L6',
+            'JL2',
+            'JL3',
+            'JL4',
+            'JL5',
+            'JL6',
+        ];
+
+        $showReportMenu = UserLesson::where('user_id', $user->id)
+            ->whereHas('lesson.schoolClass', function ($query) use ($targetClasses) {
+                $query->whereIn('class_name', $targetClasses);
+            })
+            ->exists();
+
+        return view('index', compact('news', 'user', 'showReportMenu'));
     }
     //
 }
