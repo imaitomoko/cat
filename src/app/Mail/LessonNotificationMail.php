@@ -31,7 +31,22 @@ class LessonNotificationMail extends Mailable
      */
     public function attachments(): array
     {
+        if (empty($this->mailData['attachment'])) {
         return [];
+    }
+
+        $path = storage_path(
+            'app/public/' . $this->mailData['attachment']
+        );
+
+        if (!file_exists($path)) {
+            \Log::error('添付ファイルが見つかりません: ' . $path);
+            return [];
+        }
+
+        return [
+            Attachment::fromPath($path),
+        ];
     }
 
     public function build()
